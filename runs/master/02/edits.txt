@@ -1,0 +1,54 @@
+[
+  {
+    "old": "120 180 640 480",
+    "new": "90 160 605 500"
+  },
+  {
+    "old": "680 440 540 230",
+    "new": "680 440 540 220"
+  },
+  {
+    "old": "width=\"520\" height=\"230\"",
+    "new": "width=\"520\" height=\"218\""
+  },
+  {
+    "old": "\n{\"schema\":\"ppt-master.semantic-table.v2\",\"x\":200,\"y\":200,\"width\":880,\"height\":400,\"name\":\"xor-table\",\"column_widths\":[1,1,1,1.4],\"row_heights\":[0.8,1,1,1,1],\"defaults\":{\"cell\":{\"font_size\":24,\"valign\":\"middle\",\"align\":\"ctr\"}},\"columns\":[{\"text\":\"x₁\",\"fill\":\"#1F4E8C\",\"color\":\"#FFFFFF\",\"bold\":true},{\"text\":\"x₂\",\"fill\":\"#1F4E8C\",\"color\":\"#FFFFFF\",\"bold\":true},{\"text\":\"XOR\",\"fill\":\"#1F4E8C\",\"color\":\"#FFFFFF\",\"bold\":true},{\"text\":\"灯 / 语义\",\"fill\":\"#1F4E8C\",\"color\":\"#FFFFFF\",\"bold\":true}],\"rows\":[[{\"text\":\"0\"},{\"text\":\"0\"},{\"text\":\"0\",\"bold\":true,\"color\":\"#B23A2E\"},{\"text\":\"都关 → 灭\"}],[{\"text\":\"0\"},{\"text\":\"1\"},{\"text\":\"1\",\"bold\":true,\"color\":\"#1F6B3A\"},{\"text\":\"只开 A → 亮\"}],[{\"text\":\"1\"},{\"text\":\"0\"},{\"text\":\"1\",\"bold\":true,\"color\":\"#1F6B3A\"},{\"text\":\"只开 B → 亮\"}],[{\"text\":\"1\"},{\"text\":\"1\"},{\"text\":\"0\",\"bold\":true,\"color\":\"#B23A2E\"},{\"text\":\"都开 → 灭\"}]]}\n",
+    "new": "{\"schema\": \"ppt-master.semantic-table.v2\", \"x\": 200, \"y\": 200, \"width\": 880, \"height\": 332, \"name\": \"xor-table\", \"column_widths\": [220, 220, 220, 220], \"row_heights\": [64, 67, 67, 67, 67], \"defaults\": {\"cell\": {\"font_size\": 24, \"valign\": \"middle\", \"align\": \"ctr\"}}, \"columns\": [{\"text\": \"x₁\", \"fill\": \"#1F4E8C\", \"color\": \"#FFFFFF\", \"bold\": true}, {\"text\": \"x₂\", \"fill\": \"#1F4E8C\", \"color\": \"#FFFFFF\", \"bold\": true}, {\"text\": \"XOR\", \"fill\": \"#1F4E8C\", \"color\": \"#FFFFFF\", \"bold\": true}, {\"text\": \"灯 / 语义\", \"fill\": \"#1F4E8C\", \"color\": \"#FFFFFF\", \"bold\": true}], \"rows\": [[{\"text\": \"0\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}, {\"text\": \"0\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}, {\"text\": \"0\", \"bold\": true, \"color\": \"#B23A2E\", \"fill\": \"#FFFFFF\"}, {\"text\": \"都关 → 灭\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}], [{\"text\": \"0\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}, {\"text\": \"1\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}, {\"text\": \"1\", \"bold\": true, \"color\": \"#1F6B3A\", \"fill\": \"#EEF3FB\"}, {\"text\": \"只开 A → 亮\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}], [{\"text\": \"1\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}, {\"text\": \"0\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}, {\"text\": \"1\", \"bold\": true, \"color\": \"#1F6B3A\", \"fill\": \"#FFFFFF\"}, {\"text\": \"只开 B → 亮\", \"color\": \"#16233C\", \"fill\": \"#FFFFFF\"}], [{\"text\": \"1\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}, {\"text\": \"1\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}, {\"text\": \"0\", \"bold\": true, \"color\": \"#B23A2E\", \"fill\": \"#EEF3FB\"}, {\"text\": \"都开 → 灭\", \"color\": \"#16233C\", \"fill\": \"#EEF3FB\"}]]}"
+  },
+  {
+    "old": "x=\"1030\" y=\"240\"",
+    "new": "x=\"970\" y=\"240\""
+  },
+  {
+    "old": "x=\"1030\" y=\"306\"",
+    "new": "x=\"970\" y=\"306\""
+  },
+  {
+    "old": "x=\"1030\" y=\"373\"",
+    "new": "x=\"970\" y=\"373\""
+  },
+  {
+    "old": "x=\"1030\" y=\"440\"",
+    "new": "x=\"970\" y=\"440\""
+  },
+  {
+    "old": "x=\"1030\" y=\"507\"",
+    "new": "x=\"970\" y=\"507\""
+  },
+  {
+    "old": "<rect x=\"200\" y=\"532\" width=\"880\" height=\"68\" fill=\"none\" stroke=\"#D6DFEC\" stroke-width=\"2\"/><text x=\"310\" y=\"574\" font-size=\"22\" fill=\"#5B6B84\" text-anchor=\"middle\">000</text><text x=\"530\" y=\"574\" font-size=\"22\" fill=\"#5B6B84\" text-anchor=\"middle\">011</text><text x=\"750\" y=\"574\" font-size=\"22\" fill=\"#5B6B84\" text-anchor=\"middle\">101</text><text x=\"1030\" y=\"574\" font-size=\"22\" fill=\"#5B6B84\" text-anchor=\"middle\">110</text><rect x=\"200\" y=\"200\" width=\"880\" height=\"400\" fill=\"none\" stroke=\"#8494AC\" stroke-width=\"2\"/></g>",
+    "new": "</g>"
+  },
+  {
+    "old": "末行 (x₁ x₂ XOR)",
+    "new": "四行 (x₁ x₂ XOR)"
+  },
+  {
+    "old": "\n{\"x\":120,\"y\":190,\"width\":760,\"height\":400,\"name\":\"acc-chart\",\"type\":\"column\",\"title\":\"四个样本上的正确率（%）\",\"categories\":[\"恒预测 0\",\"单层感知机（OR 规则）\",\"两层网络\"],\"series\":[{\"name\":\"正确率\",\"values\":[50,75,100]}],\"data_labels\":true,\"show_legend\":false,\"style\":{\"colors\":[\"#1F4E8C\",\"#E0A800\",\"#1F6B3A\"],\"axis_color\":\"#5B6B84\",\"grid_color\":\"#D6DFEC\"},\"axes\":{\"y\":{\"minimum\":0,\"maximum\":100}},\"source\":\"数据为指定规则下的演示结果\"}\n",
+    "new": "{\"x\": 120, \"y\": 190, \"width\": 760, \"height\": 400, \"name\": \"acc-chart\", \"type\": \"column\", \"title\": \"四个样本上的正确率（%）\", \"categories\": [\"恒预测 0\", \"单层 OR\", \"两层网络\"], \"series\": [{\"name\": \"正确率\", \"values\": [50, 75, 100], \"point_colors\": [\"#1F4E8C\", \"#E0A800\", \"#1F6B3A\"]}], \"data_labels\": true, \"show_legend\": false, \"style\": {\"colors\": [\"#1F4E8C\", \"#E0A800\", \"#1F6B3A\"], \"axis_color\": \"#5B6B84\", \"grid_color\": \"#D6DFEC\"}, \"axes\": {\"y\": {\"minimum\": 0, \"maximum\": 100, \"major_unit\": 50}}, \"gap_width\": 100, \"plot_area\": {\"x\": 190, \"y\": 266, \"width\": 600, \"height\": 260}}"
+  },
+  {
+    "old": "<line x1=\"190\" y1=\"266\" x2=\"820\" y2=\"266\" stroke=\"#D6DFEC\" stroke-width=\"1\"/><text x=\"178\" y=\"272\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">100</text><line x1=\"190\" y1=\"346\" x2=\"820\" y2=\"346\" stroke=\"#D6DFEC\" stroke-width=\"1\"/><text x=\"178\" y=\"352\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">50</text><line x1=\"190\" y1=\"426\" x2=\"820\" y2=\"426\" stroke=\"#D6DFEC\" stroke-width=\"1\"/><text x=\"178\" y=\"432\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">0</text><line x1=\"190\" y1=\"266\" x2=\"190\" y2=\"526\" stroke=\"#5B6B84\" stroke-width=\"1\"/><text x=\"190\" y=\"266\" font-size=\"16\" fill=\"#5B6B84\">100</text><g id=\"bar-c1\"><rect x=\"240\" y=\"346\" width=\"110\" height=\"180\" fill=\"#1F4E8C\"/><text x=\"295\" y=\"336\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">50</text><text x=\"295\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">恒预测 0</text></g><g id=\"bar-c2\"><rect x=\"440\" y=\"306\" width=\"110\" height=\"220\" fill=\"#E0A800\"/><text x=\"495\" y=\"296\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">75</text><text x=\"495\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">单层 · OR 规则</text></g><g id=\"bar-c3\"><rect x=\"640\" y=\"266\" width=\"110\" height=\"260\" fill=\"#1F6B3A\"/><text x=\"695\" y=\"256\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">100</text><text x=\"695\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">两层网络</text></g><g id=\"axis-name\"><text x=\"505\" y=\"596\" font-size=\"18\" fill=\"#5B6B84\" text-anchor=\"middle\">规则（横轴分类）</text></g>",
+    "new": "<line id=\"grid-0\" x1=\"190\" y1=\"526\" x2=\"790\" y2=\"526\" stroke=\"#D6DFEC\"/><text x=\"178\" y=\"532\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">0</text><line id=\"grid-50\" x1=\"190\" y1=\"396\" x2=\"790\" y2=\"396\" stroke=\"#D6DFEC\"/><text x=\"178\" y=\"402\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">50</text><line id=\"grid-100\" x1=\"190\" y1=\"266\" x2=\"790\" y2=\"266\" stroke=\"#D6DFEC\"/><text x=\"178\" y=\"272\" font-size=\"16\" fill=\"#5B6B84\" text-anchor=\"end\">100</text><line id=\"axis-y\" x1=\"190\" y1=\"266\" x2=\"190\" y2=\"526\" stroke=\"#5B6B84\"/><g id=\"bar-0\"><rect x=\"240\" y=\"396\" width=\"100\" height=\"130\" fill=\"#1F4E8C\"/><text x=\"290\" y=\"386\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">50</text><text x=\"290\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">恒预测 0</text></g><g id=\"bar-1\"><rect x=\"440\" y=\"331\" width=\"100\" height=\"195\" fill=\"#E0A800\"/><text x=\"490\" y=\"321\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">75</text><text x=\"490\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">单层 OR</text></g><g id=\"bar-2\"><rect x=\"640\" y=\"266\" width=\"100\" height=\"260\" fill=\"#1F6B3A\"/><text x=\"690\" y=\"256\" font-size=\"20\" font-weight=\"bold\" fill=\"#16233C\" text-anchor=\"middle\">100</text><text x=\"690\" y=\"552\" font-size=\"18\" fill=\"#16233C\" text-anchor=\"middle\">两层网络</text></g>"
+  }
+]

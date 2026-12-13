@@ -1,0 +1,5 @@
+{
+  "ppt-master": ["hugohe3/ppt-master", "fc50d7dde96ff61a1b648a73ea797816f18ecd02", "skills/ppt-master"],
+  "skills": ["anthropics/skills", "c82f95bc9d46711013adb11f692bcd915f559ce0", "skills/pptx"],
+  "slide-recipes": ["CacinieP/slide-recipes", "79ebbfbbd3b468b23cc5aff5b52a3005ad4d140c", "skills/slide-recipes", "cases/perceptron", "scripts"]
+}

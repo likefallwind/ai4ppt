@@ -1,0 +1,1 @@
+[{"old":"const SHP = pres.ShapeType;\nfunction axis","new":"function axis"},{"old":"const SHP = pres.ShapeType;\nfunction axis(s, x, y, w, h, dark) {","new":"function axis(s, x, y, w, h, dark, SHP) {"}]

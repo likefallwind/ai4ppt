@@ -1,0 +1,4 @@
+{
+  "attempt": "01",
+  "feedback": "file:///src/build.mjs:38\n  s.addShape(pptxgen.ShapeType.rect, { x: 0, y: 0, w: SW, h: 0.07,\n                               ^\n\nTypeError: Cannot read properties of undefined (reading 'rect')\n    at stripe (file:///src/build.mjs:38:32)\n    at file:///src/build.mjs:97:3\n    at file:///src/build.mjs:116:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.24.0\n"
+}

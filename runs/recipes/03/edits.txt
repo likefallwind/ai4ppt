@@ -1,0 +1,1 @@
+[{"old":"const SHP = pptxgen.ShapeType;","new":"const SHP = pres.ShapeType;"},{"old":"const SHADOW = ()","new":"const SHADOW = ()"},{"old":"s.addChart(pptxgen.ChartType.bar","new":"s.addChart(pres.ChartType.bar"}]

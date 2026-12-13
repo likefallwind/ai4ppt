@@ -1,0 +1,5 @@
+Deck: /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx | 10 slides
+  ⚠️ [P1 NO_CJK_FONT]: deck contains CJK characters but no run references a CJK font (YaHei / Noto Sans CJK / PingFang ...)
+
+Total: 1 | P0: 0 | P1: 1 | P2: 0
+Editable-PPTX contract holds ✅

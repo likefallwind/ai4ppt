@@ -1,0 +1,8 @@
+{
+  "title": "感知机为什么解决不了异或问题",
+  "lesson": "pilot/xor.md",
+  "pages": 10,
+  "model": "deepseek-v4.1-flash",
+  "limit": 65536,
+  "routes": ["free", "master", "skill", "recipes"]
+}

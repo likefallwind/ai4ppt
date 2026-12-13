@@ -1,0 +1,11 @@
+{
+  "upstream": "skills",
+  "references": [
+    "skills/pptx/SKILL.md"
+  ],
+  "instruction": "遵循上述 PPTX Skill 的新建课件工作流，使用 PptxGenJS，CommonJS。主题工具通过 require('./apply_theme.js') 引入，务必调用 applyTheme。运行、提取、验证、渲染由外层执行。",
+  "format": "js",
+  "runtime_files": {
+    "apply_theme.js": "skills/pptx/scripts/apply_theme.js"
+  }
+}

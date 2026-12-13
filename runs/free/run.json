@@ -1,0 +1,9 @@
+{
+  "route": "free",
+  "config": {
+    "instruction": "可自由选择语言和实现方式。",
+    "format": "auto"
+  },
+  "pages": 10,
+  "lesson_sha256": "9c82be3489958e2767d031179323b080234860a8db3d50622c536bb793983a3d"
+}

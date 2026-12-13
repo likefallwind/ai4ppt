@@ -1,0 +1,56 @@
+
+=== 2026-12-13T02:13:20.179Z NOTE id=cf3142f5e4cf ===
+Project initialized: profile=quick; path=/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213
+
+=== 2026-12-13T02:13:20.333Z PYTHON run=dd11a99fe9b3 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_styles.py", "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:13:20.346Z END run=dd11a99fe9b3 elapsed_ms=13 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-13T02:13:20.473Z PYTHON run=ea63aa7253ff ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_coordinates.py", "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:13:20.476Z END run=ea63aa7253ff elapsed_ms=3 output_lines=15 retained=0 omitted=15 ===
+
+=== 2026-12-13T02:13:20.821Z PYTHON run=2a3d6062c6c1 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output", "--write"]
+=== 2026-12-13T02:13:20.834Z END run=2a3d6062c6c1 elapsed_ms=12 output_lines=6 retained=0 omitted=6 ===
+
+=== 2026-12-13T02:13:20.926Z PYTHON run=f201a5c0d95a ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213", "--quick-generate", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [WARN] 001_page.svg - Passed (with warnings)
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+     [WARN] page SVG is missing root data-pptx-page-role
+  [WARN] 002_page.svg - Passed (with warnings)
+  [ERROR] 004_page.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <g id="plot"> data-pptx-bounds overlaps <g id="legend"> data-pptx-bounds by 60.0px x 400.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [WARN] <text> (x=140, y=184; text='x₂') exceeds <g id="plot"> data-pptx-bounds on the vertical axis: content (140.0, 168.7)-(161.0, 190.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 0.0%, vertical 2.4% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] <text> (x=112, y=600; text='0') exceeds <g id="plot"> data-pptx-bounds on the horizontal axis: content (101.5, 584.7)-(112.0, 606.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 2.9%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈10.5 px per Latin char at 18px incl. headroom; ≈60 chars fit in 640 px
+     [WARN] <text> (x=112, y=212; text='1') exceeds <g id="plot"> data-pptx-bounds on the horizontal axis: content (101.5, 196.7)-(112.0, 218.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 2.9%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈10.5 px per Latin char at 18px incl. headroom; ≈60 chars fit in 640 px
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="legend"> x=732.0, y=500.0..536.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 005_page.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <g id="proof-card"> data-pptx-bounds overlaps <g id="footer"> data-pptx-bounds by 540.0px x 10.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [WARN] <text> (x=100, y=176; text='x₂') exceeds <g id="plot-line"> data-pptx-bounds on the vertical axis: content (100.0, 162.4)-(118.7, 181.6), container (80.0, 180.0)-(640.0, 620.0), overflow horizontal 0.0%, vertical 4.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] page SVG is missing root data-pptx-page-role
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 3 (60%)
+    [ERROR] With errors: 2 (40%)
+  Provenance categories:
+    blocking: 2          hard findings; gate also requires exit 0
+    introduced: 23       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 108 | images: 0 | icons: 0
+    Geometry: SVG elements 67 | native presets 0 | page-frame elements 5 | marker uses 0
+    Effects: inline emphasis 0 (pages 0) | gradients 0 (pages 0) | filters 0 (pages 0) | text effects 0 (pages 0)
+    Native objects: charts 0 | tables 1 | formulas 0
+  [REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/validation/svg_quality_early_report.json
+=== 2026-12-13T02:13:21.906Z END run=f201a5c0d95a elapsed_ms=979 output_lines=64 retained=32 omitted=32 ===

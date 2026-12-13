@@ -1,0 +1,18 @@
+{
+  "start": "2026-12-13T02:11:50.473940+00:00",
+  "cost": null,
+  "model": "deepseek-v4-1-flash-261017",
+  "usage": {
+    "completion_tokens": 76,
+    "prompt_tokens": 15924,
+    "total_tokens": 16000,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finish": "stop",
+  "seconds": 2.59
+}

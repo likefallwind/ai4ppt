@@ -1,0 +1,103 @@
+
+=== 2026-12-13T02:14:42.481Z NOTE id=eed10640e270 ===
+Project initialized: profile=quick; path=/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+
+=== 2026-12-13T02:14:42.640Z PYTHON run=b31dd8011a74 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_styles.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:14:42.653Z END run=b31dd8011a74 elapsed_ms=13 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-13T02:14:42.779Z PYTHON run=6d970df00694 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_coordinates.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:14:42.782Z END run=6d970df00694 elapsed_ms=3 output_lines=15 retained=0 omitted=15 ===
+
+=== 2026-12-13T02:14:43.126Z PYTHON run=2490fc11bfed ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--write"]
+=== 2026-12-13T02:14:43.138Z END run=2490fc11bfed elapsed_ms=12 output_lines=6 retained=0 omitted=6 ===
+
+=== 2026-12-13T02:14:43.228Z PYTHON run=012530425714 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213", "--quick-generate", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [WARN] 001_page.svg - Passed (with warnings)
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+     [WARN] page SVG is missing root data-pptx-page-role
+  [WARN] 002_page.svg - Passed (with warnings)
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 5 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 10       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 104 | images: 0 | icons: 0
+    Geometry: SVG elements 65 | native presets 0 | page-frame elements 5 | marker uses 0
+  [REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/svg_quality_early_report.json
+=== 2026-12-13T02:14:44.026Z END run=012530425714 elapsed_ms=798 output_lines=47 retained=18 omitted=29 ===
+
+=== 2026-12-13T02:14:44.165Z PYTHON run=6d4070170289 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_styles.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:14:44.179Z END run=6d4070170289 elapsed_ms=14 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-13T02:14:44.305Z PYTHON run=0b329aa0a0bc ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/compact_svg_coordinates.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--inplace"]
+=== 2026-12-13T02:14:44.310Z END run=0b329aa0a0bc elapsed_ms=4 output_lines=15 retained=0 omitted=15 ===
+
+=== 2026-12-13T02:14:44.723Z PYTHON run=300f91458ea2 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "--write"]
+=== 2026-12-13T02:14:44.740Z END run=300f91458ea2 elapsed_ms=16 output_lines=11 retained=0 omitted=11 ===
+
+=== 2026-12-13T02:14:44.826Z PYTHON run=ed3107d3d8c1 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 001_page.svg - Passed (with warnings)
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+     [WARN] page SVG is missing root data-pptx-page-role
+  [WARN] 002_page.svg - Passed (with warnings)
+  [SUMMARY] Check Summary
+  Total files: 10
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 10 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 19       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 10 | text: 206 | images: 0 | icons: 0
+    Geometry: SVG elements 145 | native presets 0 | page-frame elements 10 | marker uses 0
+  [REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/svg_quality_report.json
+=== 2026-12-13T02:14:45.735Z END run=ed3107d3d8c1 elapsed_ms=909 output_lines=66 retained=18 omitted=48 ===
+
+=== 2026-12-13T02:14:45.881Z PYTHON run=01586d054655 ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/total_md_split.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 10/10 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-13T02:14:45.896Z END run=01586d054655 elapsed_ms=14 output_lines=19 retained=3 omitted=16 ===
+
+=== 2026-12-13T02:14:46.048Z PYTHON run=494dec3c5c8f ===
+cwd: /personal_fast_storage/code/ai4ppt
+argv: ["/personal_fast_storage/code/ai4ppt/.venv/bin/python", "/personal_fast_storage/code/ai4ppt/.upstream/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213", "--quick-generate", "--with-notes", "--native-charts-and-tables", "-o", "/personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=10 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=19
+    [PPTX] /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+    [REPORT] /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/deck.report.json
+=== 2026-12-13T02:14:47.418Z END run=494dec3c5c8f elapsed_ms=1369 output_lines=44 retained=6 omitted=38 ===

@@ -1,0 +1,755 @@
+```python
+# -*- coding: utf-8 -*-
+"""生成《感知机为什么解决不了异或问题》12分钟教学课件 deck.pptx"""
+from pptx import Presentation
+from pptx.util import Inches, Pt, Emu
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.dml import MSO_LINE
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
+from pptx.oxml.ns import qn
+from lxml import etree
+import copy
+
+# ---------- 主题 ----------
+W, H = Inches(13.333), Inches(7.5)
+FONT = "Noto Sans CJK SC"
+
+C_BG      = RGBColor(0xFA, 0xFB, 0xFD)
+C_INK     = RGBColor(0x1F, 0x2A, 0x44)
+C_SUB     = RGBColor(0x5A, 0x6B, 0x8C)
+C_ACC     = RGBColor(0x25, 0x63, 0xEB)   # 蓝
+C_ACC2    = RGBColor(0xE0, 0x4F, 0x5F)   # 红
+C_ACC3    = RGBColor(0x0E, 0x9F, 0x6E)   # 绿
+C_WARN    = RGBColor(0xF2, 0x9D, 0x38)   # 橙
+C_LINE    = RGBColor(0xD3, 0xDC, 0xEA)
+C_CARD    = RGBColor(0xFF, 0xFF, 0xFF)
+C_SOFT    = RGBColor(0xEE, 0xF3, 0xFB)
+
+def add_blank(prs):
+    return prs.slides.add_slide(prs.slide_layouts[6])
+
+def bg(slide, color=C_BG):
+    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, W, H)
+    s.line.fill.background()
+    s.fill.solid(); s.fill.fore_color.rgb = color
+    s.shadow.inherit = False
+    # 移到最底层
+    sp = s._element
+    spTree = slide.shapes._spTree
+    spTree.remove(sp); spTree.insert(2, sp)
+
+def rect(slide, x, y, w, h, fill=C_CARD, line=None, lw=1.0, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=None, shadow=False):
+    s = slide.shapes.add_shape(shape, x, y, w, h)
+    if fill is None:
+        s.fill.background()
+    else:
+        s.fill.solid(); s.fill.fore_color.rgb = fill
+    if line is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = line; s.line.width = Pt(lw)
+    if not shadow:
+        s.shadow.inherit = False
+    if adj is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
+        try:
+            s.adjustments[0] = adj
+        except Exception:
+            pass
+    s.text_frame.word_wrap = True
+    return s
+
+def text(slide, x, y, w, h, runs, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+         line_spacing=1.0, margins=(0,0,0,0)):
+    tb = slide.shapes.add_textbox(x, y, w, h)
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = anchor
+    tf.margin_left, tf.margin_right, tf.margin_top, tf.margin_bottom = [Inches(m) for m in margins]
+    if isinstance(runs, str):
+        runs = [[(runs, 20, C_INK, False)]]
+    first = True
+    for para in runs:
+        p = tf.paragraphs[0] if first else tf.add_paragraph()
+        first = False
+        p.alignment = align
+        p.line_spacing = line_spacing
+        if isinstance(para, tuple) and para and isinstance(para[0], (int,float)) is False:
+            pass
+        # para 可以是 (size, runs) 或 runs 列表
+        if isinstance(para, tuple) and len(para) == 2 and isinstance(para[1], list):
+            size_default, items = para
+        else:
+            items = para; size_default = 20
+        for it in items:
+            if isinstance(it, str):
+                t, sz, cl, bd = it, size_default, C_INK, False
+            else:
+                t = it[0]; sz = it[1] if len(it)>1 and it[1] else size_default
+                cl = it[2] if len(it)>2 and it[2] else C_INK
+                bd = it[3] if len(it)>3 else False
+            r = p.add_run(); r.text = t
+            r.font.name = FONT; r.font.size = Pt(sz); r.font.bold = bd
+            r.font.color.rgb = cl
+    return tb
+
+def line(slide, x1, y1, x2, y2, color=C_LINE, width=1.5, dash=None, arrow=False):
+    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, x1, y1, x2, y2)
+    c.line.color.rgb = color; c.line.width = Pt(width)
+    if dash is not None:
+        c.line.dash_style = dash
+    if arrow:
+        ln = c.line._get_or_add_ln()
+        tail = etree.SubElement(ln, qn('a:tailEnd'))
+        tail.set('type','triangle'); tail.set('w','med'); tail.set('len','med')
+    return c
+
+def dot(slide, cx, cy, r, color, line_color=None, lw=1.5, shape=MSO_SHAPE.OVAL):
+    s = slide.shapes.add_shape(shape, Emu(int(cx-r)), Emu(int(cy-r)), Emu(int(2*r)), Emu(int(2*r)))
+    s.fill.solid(); s.fill.fore_color.rgb = color
+    if line_color is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = line_color; s.line.width = Pt(lw)
+    s.shadow.inherit = False
+    return s
+
+def header(slide, kicker, title, page):
+    # 顶部色条
+    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, W, Inches(0.12))
+    bar.line.fill.background(); bar.fill.solid(); bar.fill.fore_color.rgb = C_ACC; bar.shadow.inherit=False
+    text(slide, Inches(0.6), Inches(0.42), Inches(10), Inches(0.32),
+         [[(kicker, 12, C_ACC, True)]])
+    text(slide, Inches(0.6), Inches(0.72), Inches(11.6), Inches(0.6),
+         [[(title, 28, C_INK, True)]])
+    text(slide, Inches(12.4), Inches(0.42), Inches(0.5), Inches(0.3),
+         [[(f"{page:02d}", 13, C_SUB, True)]], align=PP_ALIGN.RIGHT)
+    line(slide, Inches(0.6), Inches(1.42), Inches(12.73), Inches(1.42), C_LINE, 1.0)
+
+def footer(slide, s="感知机与异或 · 大学一年级 · 12 分钟"):
+    text(slide, Inches(0.6), Inches(7.06), Inches(8), Inches(0.28),
+         [[(s, 10, C_SUB, False)]])
+    line(slide, Inches(0.6), Inches(7.02), Inches(12.73), Inches(7.02), C_LINE, 0.75)
+
+def notes(slide, txt):
+    slide.notes_slide.notes_text_frame.text = txt
+
+# ---------- 坐标转换（数学坐标） ----------
+class Plane:
+    def __init__(self, x, y, w, h, xmin=-0.35, xmax=1.35, ymin=-0.35, ymax=1.35):
+        self.x, self.y, self.w, self.h = x, y, w, h
+        self.xmin, self.xmax, self.ymin, self.ymax = xmin, xmax, ymin, ymax
+    def px(self, vx): return self.x + int((vx-self.xmin)/(self.xmax-self.xmin)*self.w)
+    def py(self, vy): return self.y + self.h - int((vy-self.ymin)/(self.ymax-self.ymin)*self.h)
+    def pt(self, vx, vy): return self.px(vx), self.py(vy)
+
+def axes(slide, P, xlabel="x₁", ylabel="x₂", grid=True, xlab_pos=None, ylab_pos=None):
+    # 绘图区背景
+    box = rect(slide, P.x, P.y, P.w, P.h, RGBColor(0xFF,0xFF,0xFF), C_LINE, 1.0, MSO_SHAPE.RECTANGLE)
+    if grid:
+        for gv in [0, 0.5, 1]:
+            gx = P.px(gv)
+            line(slide, gx, P.y+6, gx, P.y+P.h-6, RGBColor(0xF0,0xF4,0xFA), 0.75)
+            gy = P.py(gv)
+            line(slide, P.x+6, gy, P.x+P.w-6, gy, RGBColor(0xF0,0xF4,0xFA), 0.75)
+    # 坐标轴
+    x0, y0 = P.pt(0,0)
+    line(slide, x0, P.y+P.h-2, x0, P.y+2, C_SUB, 1.2, arrow=True)
+    line(slide, P.x+2, y0, P.x+P.w-2, y0, C_SUB, 1.2, arrow=True)
+    # 刻度
+    for tv in [0,1]:
+        gx = P.px(tv); gy = P.py(tv)
+        line(slide, gx, y0-4, gx, y0+4, C_SUB, 1.0)
+        line(slide, x0-4, gy, x0+4, gy, C_SUB, 1.0)
+        text(slide, gx-Inches(0.25), y0+Inches(0.04), Inches(0.5), Inches(0.22),
+             [[(str(tv), 10, C_SUB, False)]], align=PP_ALIGN.CENTER)
+        text(slide, x0-Inches(0.42), gy-Inches(0.11), Inches(0.34), Inches(0.22),
+             [[(str(tv), 10, C_SUB, False)]], align=PP_ALIGN.RIGHT)
+    if xlab_pos is None: xlab_pos = (P.x+P.w-Inches(0.1), P.y+P.h-Inches(0.05))
+    if ylab_pos is None: ylab_pos = (P.x+Inches(0.02), P.y+Inches(0.02))
+    text(slide, Inches(1)*0+xlab_pos[0]-Inches(0.4), xlab_pos[1], Inches(0.8), Inches(0.25),
+         [[(xlabel, 12, C_SUB, True)]], align=PP_ALIGN.RIGHT)
+    text(slide, ylab_pos[0]+Inches(0.18), ylab_pos[1]+Inches(0.18), Inches(0.8), Inches(0.25),
+         [[(ylabel, 12, C_SUB, True)]])
+
+# 训练点样式：正类 = 实心圆；负类 = 空心方框（不依赖颜色）
+def sample_mark(slide, P, x1, x2, cls, radius=Inches(0.13), label=None, label_dx=0, label_dy=0, big=False):
+    px, py = P.pt(x1, x2)
+    r = radius
+    if cls == 1:
+        s = dot(slide, px, py, r, C_ACC2, RGBColor(0xB0,0x2A,0x3A), 1.5)
+    else:
+        s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(int(px-r*1.15)), Emu(int(py-r*1.15)),
+                                   Emu(int(2.3*r)), Emu(int(2.3*r)))
+        s.fill.solid(); s.fill.fore_color.rgb = RGBColor(0xFF,0xFF,0xFF)
+        s.line.color.rgb = C_ACC; s.line.width = Pt(1.75); s.shadow.inherit=False
+    if label:
+        text(slide, px+Inches(label_dx), py+Inches(label_dy), Inches(1.1), Inches(0.26),
+             [[(label, 11 if not big else 13, C_INK, True)]])
+    return s
+
+# =====================================================================
+prs = Presentation()
+prs.slide_width = W
+prs.slide_height = H
+
+# ---------------------------------------------------------------- 第 1 页
+s = add_blank(prs); bg(s)
+header(s, "开场 · 生活情境", "两个开关，一盏灯：能用一个“总分达标”单元解决吗？", 1)
+
+# 左：示意图（开关 + 灯）
+card = rect(s, Inches(0.6), Inches(1.75), Inches(6.1), Inches(4.9), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+
+# 电源与灯
+bx, by = Inches(3.0), Inches(2.25)
+# 电池
+bat = rect(s, bx-Inches(0.9), by, Inches(0.55), Inches(0.7), RGBColor(0xFF,0xFF,0xFF), C_INK, 1.4, MSO_SHAPE.RECTANGLE)
+text(s, bx-Inches(0.85), by+Inches(0.16), Inches(0.45), Inches(0.3), [[("电源", 10, C_INK, True)]], align=PP_ALIGN.CENTER)
+# 灯泡
+lb = dot(s, bx+Inches(2.15), by+Inches(0.35), Inches(0.42), RGBColor(0xFF,0xF0,0xC2), C_WARN, 2.5)
+text(s, bx+Inches(1.62), by+Inches(0.95), Inches(1.1), Inches(0.3), [[("灯 L", 12, C_INK, True)]], align=PP_ALIGN.CENTER)
+
+# 两根开关（画成断开的斜杆）
+def switch_at(cx, cy, name, state_label):
+    # 两个接线柱
+    dot(s, cx-Inches(0.32), cy, Inches(0.075), C_INK)
+    dot(s, cx+Inches(0.32), cy, Inches(0.075), C_INK)
+    # 斜杆（断开）
+    line(s, cx-Inches(0.32), cy, cx+Inches(0.18), cy-Inches(0.42), C_INK, 2.2)
+    text(s, cx-Inches(0.35), cy+Inches(0.18), Inches(1.0), Inches(0.28),
+         [[(name, 12, C_INK, True)]], align=PP_ALIGN.CENTER)
+    text(s, cx+Inches(0.55), cy-Inches(0.36), Inches(1.3), Inches(0.28),
+         [[(state_label, 11, C_SUB, False)]])
+
+sw_y = Inches(3.55)
+switch_at(bx+Inches(0.15), sw_y, "开关 S₁", "x₁ = 0 / 1")
+switch_at(bx+Inches(0.15), sw_y+Inches(1.05), "开关 S₂", "x₂ = 0 / 1")
+
+# 导线
+line(s, bx-Inches(0.32), by+Inches(0.35), bx-Inches(0.32), sw_y+Inches(1.05), C_INK, 1.5)
+line(s, bx+Inches(0.32), by+Inches(0.35), bx+Inches(0.32), by-Inches(0.55), C_INK, 1.5)
+line(s, bx+Inches(0.32), by-Inches(0.55), bx+Inches(2.15), by-Inches(0.55), C_INK, 1.5)
+line(s, bx+Inches(2.15), by-Inches(0.55), bx+Inches(2.15), by-Inches(0.07), C_INK, 1.5)
+line(s, bx-Inches(0.32), sw_y+Inches(1.05), bx-Inches(1.35), sw_y+Inches(1.05), C_INK, 1.5)
+line(s, bx-Inches(1.35), sw_y+Inches(1.05), bx-Inches(1.35), by+Inches(0.35), C_INK, 1.5)
+line(s, bx-Inches(1.35), by+Inches(0.35), bx-Inches(0.9), by+Inches(0.35), C_INK, 1.5)
+
+text(s, Inches(0.85), Inches(5.85), Inches(5.6), Inches(0.7),
+     [[("规则：S₁、S₂ 中恰有一个闭合（为 1）时灯亮。", 13, C_INK, True)]])
+
+# 右：提问卡片
+cx = Inches(7.0)
+c1 = rect(s, cx, Inches(1.75), Inches(5.73), Inches(1.55), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, cx+Inches(0.28), Inches(1.95), Inches(5.2), Inches(1.2),
+     [[("我们的候选单元", 12, C_ACC, True)],
+      [("收到两个输入 x₁、x₂，计算加权总分", 14, C_INK, False)],
+      [("w₁x₁ + w₂x₂ + b，", 14, C_INK, True)],
+      [("总分 ≥ 0 就输出 1（亮），否则输出 0（灭）。", 14, C_INK, False)]], line_spacing=1.05)
+
+c2 = rect(s, cx, Inches(3.45), Inches(5.73), Inches(1.55), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, cx+Inches(0.28), Inches(3.62), Inches(5.2), Inches(1.2),
+     [[("问题", 12, C_ACC2, True)],
+      [("这样一个“一个阈值、一条分界”的单元，", 15, C_INK, False)],
+      [("能实现“恰有一个打开才亮”吗？", 15, C_INK, True)],
+      [("先别急着回答——我们把开关状态列成表。", 13, C_SUB, False)]], line_spacing=1.05)
+
+c3 = rect(s, cx, Inches(5.15), Inches(5.73), Inches(1.5), RGBColor(0xFF,0xF6,0xE6), None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, cx+Inches(0.28), Inches(5.30), Inches(5.2), Inches(1.2),
+     [[("本课约定", 12, C_WARN, True)],
+      [("12 分钟 · 只讨论“能不能用一条直线分开”", 13, C_INK, False)],
+      [("结论会推广到所有单层感知机。", 13, C_INK, False)]], line_spacing=1.05)
+
+footer(s, "第 1 页 · 情境导入")
+notes(s, "【0:00–1:10｜情境导入】\n"
+"先不出现“感知机”“神经网络”这些词。用生活中的双控开关（楼梯灯）作引子：两个开关 S₁、S₂，各自只有“开/关”两种状态，记作 0/1。规则是“恰有一个打开时灯亮”，这正是异或（XOR）的功能。\n"
+"随后告诉学生：今天要检验的是我们最朴素的计算单元——它把两个输入各自乘一个权重再相加，得到一个“总分”，总分达到阈值就输出 1。这就是感知机的基本形式。\n"
+"提问：这样的单元能否实现“恰有一个打开”？请学生先在脑中试着给 w₁、w₂、b 赋值，或者直觉判断“不能”。留一个悬念进入第 2 页。\n"
+"教学提示：不要在这里给出答案，也不要提前说“线性不可分”，让学生带着具体问题看真值表。")
+
+# ---------------------------------------------------------------- 第 2 页
+s = add_blank(prs); bg(s)
+header(s, "概念 · 输入与目标", "两个 0/1 输入，异或：不同为 1，相同为 0", 2)
+
+# 左：定义卡片
+lx = Inches(0.6)
+a = rect(s, lx, Inches(1.75), Inches(5.55), Inches(1.55), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, lx+Inches(0.28), Inches(1.92), Inches(5.0), Inches(1.25),
+     [[("输入", 11, C_ACC, True)],
+      [("x₁ ∈ {0, 1}，x₂ ∈ {0, 1}", 16, C_INK, True)],
+      [("0 表示开关断开，1 表示闭合。", 13, C_SUB, False)]], line_spacing=1.05)
+
+b = rect(s, lx, Inches(3.45), Inches(5.55), Inches(1.85), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, lx+Inches(0.28), Inches(3.60), Inches(5.0), Inches(1.55),
+     [[("异或 XOR（exclusive OR）", 11, C_ACC2, True)],
+      [("x₁ ≠ x₂ 时输出 1；", 16, C_INK, True)],
+      [("x₁ = x₂ 时输出 0。", 16, C_INK, True)],
+      [("即“二者不同则为真”。", 13, C_SUB, False)]], line_spacing=1.05)
+
+c = rect(s, lx, Inches(5.45), Inches(5.55), Inches(1.35), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, lx+Inches(0.28), Inches(5.58), Inches(5.0), Inches(1.15),
+     [[("对照开关规则", 11, C_ACC, True)],
+      [("恰好一个闭合 = 状态不同 = 灯亮。", 13, C_INK, False)]], line_spacing=1.05)
+
+# 右：对照示意（两个开关状态 → 灯）
+rx = Inches(6.45)
+pcard = rect(s, rx, Inches(1.75), Inches(6.28), Inches(5.05), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)
+text(s, rx+Inches(0.3), Inches(1.92), Inches(5.7), Inches(0.3), [[("把四种情形一一对应", 12, C_ACC, True)]])
+
+rows = [("S₁ 断开 · S₂ 断开", "0, 0", "灯灭", "0"),
+        ("S₁ 断开 · S₂ 闭合", "0, 1", "灯亮", "1"),
+        ("S₁ 闭合 · S₂ 断开", "1, 0", "灯亮", "1"),
+        ("S₁ 闭合 · S₂ 闭合", "1, 1", "灯灭", "0")]
+y0 = Inches(2.35)
+for i,(lbl, xv, st, yv) in enumerate(rows):
+    yy = y0 + Inches(1.06)*i
+    bgrow = RGBColor(0xF6,0xF9,0xFE) if i%2==0 else RGBColor(0xFF,0xFF,0xFF)
+    rr = rect(s, rx+Inches(0.3), yy, Inches(5.68), Inches(0.9), bgrow, None, 0, MSO_SHAPE.RECTANGLE)
+    text(s, rx+Inches(0.45), yy+Inches(0.10), Inches(2.5), Inches(0.7),
+         [[(lbl, 12, C_INK, False)]])
+    # x 值
+    text(s, rx+Inches(2.95), yy+Inches(0.10), Inches(1.1), Inches(0.7),
+         [[("(x₁,x₂)=", 11, C_SUB, False),(xv, 13, C_INK, True)]], align=PP_ALIGN.LEFT)
+    # 灯状态
+    lamp_col = C_WARN if yv=="1" else RGBColor(0xC8, 0xD2, 0xE2)
+    dot(s, rx+Inches(4.55), yy+Inches(0.45), Inches(0.18), lamp_col,
+        RGBColor(0xB0,0x7A,0x20) if yv=="1" else RGBColor(0x8F,0xA3,0xBF), 1.2)
+    text(s, rx+Inches(4.80), yy+Inches(0.13), Inches(0.5), Inches(0.6),
+         [[(yv, 15, C_ACC2 if yv=="1" else C_SUB, True)]])
+    text(s, rx+Inches(5.12), yy+Inches(0.17), Inches(0.82), Inches(0.6),
+         [[("灯亮" if yv=="1" else "灯灭", 10, C_SUB, False)]])
+
+text(s, Inches(0.6), Inches(6.92), Inches(11), Inches(0.3),
+     [[("关键：同一张表既能读成“开关”，也能读成“两个 0/1 输入”的异或运算。", 11, C_SUB, False)]])
+
+footer(s, "第 2 页 · 异或的定义")
+notes(s, "【1:10–2:30｜概念定义】\n"
+"明确输入取值只有 0 和 1，把“开关断开/闭合”与 0/1 建立双射。异或 XOR 的定义：两个输入不同输出 1，相同输出 0。\n"
+"右侧逐行念出四种开关情形，强调“恰有一个打开”与“两个输入不同”是同一件事。\n"
+"提醒学生：不要把它当成“或”。OR 在 (1,1) 时输出 1，而 XOR 在 (1,1) 时输出 0。后面练习会专门让这两者对照。\n"
+"板书/口述：XOR 的四个样本是 (0,0)→0、(0,1)→1、(1,0)→1、(1,1)→0。下一张把它们排成标准真值表。")
+
+# ---------------------------------------------------------------- 第 3 页
+s = add_blank(prs); bg(s)
+header(s, "数据 · 标准真值表", "四行样本：x₁、x₂ 与 XOR 输出", 3)
+
+# 表
+tx, ty = Inches(1.35), Inches(1.9)
+tw = Inches(10.6)
+col_w = [Inches(2.2), Inches(2.2), Inches(3.0), Inches(3.2)]
+row_h = Inches(0.86)
+heads = ["x₁", "x₂", "XOR = x₁ ⊕ x₂", "类别记号"]
+data = [("0","0","0","负类（灯灭）"),
+        ("0","1","1","正类（灯亮）"),
+        ("1","0","1","正类（灯亮）"),
+        ("1","1","0","负类（灯灭）")]
+
+# 表头
+cx = tx
+hdr = rect(s, tx, ty, tw, row_h, C_INK, None, 0, MSO_SHAPE.RECTANGLE)
+for i,(hd, cw) in enumerate(zip(heads, col_w)):
+    text(s, cx+Inches(0.15), ty+Inches(0.22), cw, Inches(0.4),
+         [[(hd, 15, RGBColor(0xFF,0xFF,0xFF), True)]], align=PP_ALIGN.CENTER)
+    cx += cw
+
+for r,(a1,a2,yv,cls) in enumerate(data):
+    yy = ty + row_h*(r+1)
+    fillc = RGBColor(0xF3,0xF7,0xFD) if r%2==0 else RGBColor(0xFF,0xFF,0xFF)
+    rect(s, tx, yy, tw, row_h, fillc, None, 0, MSO_SHAPE.RECTANGLE)
+    line(s, tx, yy, tx+tw, yy, C_LINE, 0.75)
+    cx = tx
+    for j,val in enumerate([a1,a2,yv,cls]):
+        cw = col_w[j]
+        if j == 2:
+            col = C_ACC2 if val=="1" else C_SUB
+            text(s, cx, yy+Inches(0.18), cw, Inches(0.5),
+                 [[(val, 22, col, True)]], align=PP_ALIGN.CENTER)
+        elif j == 3:
+            # 符号 + 文字
+            pxm = cx + Inches(0.45)
+            cym = yy + row_h//2
+            if val=="1":
+                dot(s, pxm, cym, Inches(0.12), C_ACC2, RGBColor(0xB0,0x2A,0x3A), 1.2)
+            else:
+                q = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, pxm-Inches(0.12), cym-Inches(0.12), Inches(0.24), Inches(0.24))
+                q.fill.solid(); q.fill.fore_color.rgb = RGBColor(0xFF,0xFF,0xFF)
+                q.line.color.rgb = C_ACC; q.line.width = Pt(1.5); q.shadow.inherit=False
+            text(s, cx+Inches(0.68), yy+Inches(0.22), Inches(2.4), Inches(0.45),
+                 [[(cls, 13, C_INK, False)]])
+        else:
+            text(s, cx, yy+Inches(0.18), cw, Inches(0.5),
+                 [[(val, 22, C_INK, True)]], align=PP_ALIGN.CENTER)
+        cx += cw
+
+# 表尾线
+line(s, tx, ty+row_h*5, tx+tw, ty+row_h*5, C_INK, 1.2)
+
+# 图例
+ly = Inches(6.35)
+text(s, Inches(1.35), ly, Inches(3), Inches(0.3), [[("图例：", 11, C_SUB, True)]])
+dot(s, Inches(2.35), ly+Inches(0.15), Inches(0.11), C_ACC2, RGBColor(0xB0,0x2A,0x3A), 1.2)
+text(s, Inches(2.52), ly+Inches(0.02), Inches(1.5), Inches(0.3), [[("正类（输出 1）", 11, C_INK, False)]])
+q = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(4.35), ly+Inches(0.03), Inches(0.22), Inches(0.22))
+q.fill.solid(); q.fill.fore_color.rgb = RGBColor(0xFF,0xFF,0xFF); q.line.color.rgb = C_ACC; q.line.width=Pt(1.4); q.shadow.inherit=False
+text(s, Inches(4.65), ly+Inches(0.02), Inches(1.5), Inches(0.3), [[("负类（输出 0）", 11, C_INK, False)]])
+text(s, Inches(6.6), ly+Inches(0.01), Inches(5.9), Inches(0.4),
+     [[("记法：形状 + 颜色双重区分，便于黑白打印。", 10, C_SUB, False)]], align=PP_ALIGN.RIGHT)
+
+footer(s, "第 3 页 · 真值表")
+notes(s, "【2:30–3:40｜真值表】\n"
+"把四行样本排成标准真值表。逐行读：(0,0)→0、(0,1)→1、(1,0)→1、(1,1)→0。\n"
+"注意两个 0/1 取值的组合共 4 种，没有遗漏。类别列用“实心圆/空心方框+文字”双重标注，避免仅靠颜色区分——这是无障碍与黑白打印的基本要求，也是后面散点图的统一记号。\n"
+"提问：如果把输出反过来（相同为 1、不同为 0），真值表会怎样？先让他们看到 XOR 的对称性：交换 x₁、x₂ 输出不变。\n"
+"过渡：下一张把四行搬进平面，每行就是一个点。")
+
+# ---------------------------------------------------------------- 第 4 页
+s = add_blank(prs); bg(s)
+header(s, "可视化 · 平面上的四个点", "横轴 x₁、纵轴 x₂，两个正类、两个负类", 4)
+
+P = Plane(Inches(0.85), Inches(1.75), Inches(6.5), Inches(5.0), -0.35, 1.4, -0.35, 1.4)
+axes(s, P, "x₁", "x₂")
+
+# 四点
+sample_mark(s, P, 0, 0, 0, label="(0,0) → 0", label_dx=-Inches(0.12), label_dy=Inches(0.20), big=True)
+sample_mark(s, P, 0, 1, 1, label="(0,1) → 1", label_dx=-Inches(0.30), label_dy=-Inches(0.45), big=True)
+sample_mark(s, P, 1, 0, 1, label="(1,0) → 1", label_dx=Inches(0.18), label_dy=Inches(0.10), big=True)
+sample_mark(s, P, 1, 1, 0, label="(1,1) → 0", label_dx=Inches(0.18), label_dy=-Inches(0.45), big=True)
+
+# 虚线框表示单位正方形
+p00 = P.pt(0,0); p11 = P.pt(1,1)
+d = (p00[0], p11[1]); d2=(p11[0], p00[1])
+for (ax,ay),(bx,by) in [(p00,d),(d,p11),(p11,d2),(d2,p00)]:
+    line(s, ax, ay, bx, by, C_SUB, 0.75, dash=MSO_LINE.DASH)
+
+# 右说明
+rx = Inches(7.75)
+card = rect(s, rx, Inches(1.75), Inches(4.98), Inches(2.5), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.28), Inches(1.95), Inches(4.5), Inches(2.1),
+     [[("点的坐标怎么来的", 12, C_ACC, True)],
+      [("每一行样本 = 一个点。", 13, C_INK, False)],
+      [("• 正类 (0,1)、(1,0)：输出 1", 12, C_ACC2, False)],
+      [("• 负类 (0,0)、(1,1)：输出 0", 12, C_ACC, False)],
+      [("记号：圆点 = 正类；方框 = 负类。", 11, C_SUB, False)]], line_spacing=1.08)
+
+card2 = rect(s, rx, Inches(4.45), Inches(4.98), Inches(2.05), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.28), Inches(4.62), Inches(4.5), Inches(1.75),
+     [[("请观察", 12, C_ACC, True)],
+      [("两个正类在对角线上，两个负类在另一条对角线上。", 13, C_INK, False)],
+      [("它们“交错”排布——这正是难点所在。", 13, C_INK, True)]], line_spacing=1.08)
+
+footer(s, "第 4 页 · 平面表示")
+notes(s, "【3:40–4:50｜平面表示】\n"
+"把真值表四行搬到平面：横轴 x₁，纵轴 x₂。四个点恰好是单位正方形的四个顶点。\n"
+"强调记号的约定：实心圆点是输出 1 的正类 (0,1)、(1,0)；空心方框是输出 0 的负类 (0,0)、(1,1)。形状与颜色同时使用，避免只靠颜色造成误读。\n"
+"引导学生观察：两个正点位于副对角线，两个负点位于主对角线，两类“交错”。\n"
+"提问：如果只画一条直线，能不能把圆点和方框分开？请学生在纸上试画 10 秒。下一张统一证明“不可能”。")
+
+# ---------------------------------------------------------------- 第 5 页
+s = add_blank(prs); bg(s)
+header(s, "核心证明 · 一条直线为什么做不到", "反证法：两条同类线段的中点（0.5, 0.5）", 5)
+
+# 左：图
+P = Plane(Inches(0.7), Inches(1.7), Inches(5.6), Inches(4.55), -0.35, 1.4, -0.35, 1.4)
+axes(s, P, "x₁", "x₂")
+
+# 尝试的几条直线（虚线）
+def line_thru(P, x1,y1,x2,y2, color=C_SUB, w=1.2, dash=MSO_LINE.DASH):
+    a=P.pt(x1,y1); b=P.pt(x2,y2)
+    line(s, a[0],a[1],b[0],b[1], color, w, dash=dash)
+line_thru(P, -0.3, 0.55, 1.35, 0.55)      # x2 = 0.5
+line_thru(P, 0.55, -0.3, 0.55, 1.35)      # x1 = 0.5
+line_thru(P, -0.3, 1.2, 1.25, -0.3)       # x1+x2=0.9
+line_thru(P, -0.3, 1.45, 1.45, -0.3)      # x1+x2=1.15
+
+# 点
+sample_mark(s, P, 0, 0, 0, radius=Inches(0.12))
+sample_mark(s, P, 0, 1, 1, radius=Inches(0.12))
+sample_mark(s, P, 1, 0, 1, radius=Inches(0.12))
+sample_mark(s, P, 1, 1, 0, radius=Inches(0.12))
+
+# 中点与两条线段
+mid = P.pt(0.5,0.5)
+a = P.pt(0,1); b = P.pt(1,0)
+line(s, a[0],a[1],b[0],b[1], C_ACC2, 2.2)
+a2 = P.pt(0,0); b2 = P.pt(1,1)
+line(s, a2[0],a2[1],b2[0],b2[1], C_ACC, 2.2)
+dot(s, mid[0], mid[1], Inches(0.11), RGBColor(0x11,0x11,0x11), RGBColor(0xFF,0xFF,0xFF), 1.5)
+text(s, mid[0]+Inches(0.14), mid[1]-Inches(0.34), Inches(1.35), Inches(0.3),
+     [[("M=(0.5, 0.5)", 11, C_INK, True)]])
+text(s, P.pt(0.18,0.82)[0], P.pt(0.18,0.82)[1], Inches(1.2), Inches(0.28),
+     [[("正类线段", 10, C_ACC2, True)]])
+text(s, P.pt(0.62,0.18)[0], P.pt(0.62,0.18)[1], Inches(1.2), Inches(0.28),
+     [[("负类线段", 10, C_ACC, True)]])
+text(s, Inches(0.9), Inches(6.35), Inches(5.2), Inches(0.3),
+     [[("四条虚线 = 任意尝试的分界线，都不成功。", 10, C_SUB, False)]])
+
+# 右：感知机定义与证明
+rx = Inches(6.6)
+card = rect(s, rx, Inches(1.7), Inches(6.13), Inches(1.55), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.26), Inches(1.85), Inches(5.6), Inches(1.3),
+     [[("感知机的判定规则", 12, C_ACC, True)],
+      [("输出 1  ⇔  w₁x₁ + w₂x₂ + b ≥ 0", 17, C_INK, True)],
+      [("即：分界是一条直线 w₁x₁ + w₂x₂ + b = 0。", 12, C_SUB, False)]], line_spacing=1.05)
+
+# 证明步骤
+steps = [
+ ("① 取同类两点", "正类 (0,1) 与 (1,0) 的中点 M=(0.5,0.5)；负类 (0,0) 与 (1,1) 的中点也是 M。"),
+ ("② 仿射得分在中点 = 两端平均值", "f(x₁,x₂)=w₁x₁+w₂x₂+b 是仿射函数：f(M) = [f(A)+f(B)]/2。"),
+ ("③ 正类两端都 ≥ 0", "故 f(M) ≥ 0。"),
+ ("④ 负类两端都 < 0", "故 f(M) < 0。"),
+ ("⑤ 矛盾", "同一点 M 不可能既 ≥ 0 又 < 0，假设不成立。"),
+]
+yy = Inches(3.45)
+for i,(h_, b_) in enumerate(steps):
+    hh = Inches(0.66) if i < 4 else Inches(0.55)
+    fillc = RGBColor(0xFF,0xF3,0xF4) if i == 4 else RGBColor(0xFF,0xFF,0xFF)
+    card = rect(s, rx, yy, Inches(6.13), hh, fillc, C_LINE if i<4 else C_ACC2, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+    text(s, rx+Inches(0.22), yy+Inches(0.06), Inches(1.55), Inches(hh-Inches(0.08)),
+         [[(h_, 11, C_ACC2 if i==4 else C_ACC, True)]])
+    text(s, rx+Inches(1.78), yy+Inches(0.04), Inches(4.2), Inches(hh-Inches(0.06)),
+         [[(b_, 10.5, C_INK, False)]], line_spacing=0.98)
+    yy += hh + Inches(0.10)
+
+footer(s, "第 5 页 · 线性不可分")
+notes(s, "【4:50–6:40｜核心证明】\n"
+"左侧先让学生直观看到：四条虚线（竖线、横线、两条斜线）都试过了，无论怎么放，都会把两个正点和两个负点混在一侧。\n"
+"右侧给出严格的反证法，这是本课最核心的推理：\n"
+"1) 正类两点 (0,1)、(1,0) 的中点 M=(0.5,0.5)；负类两点 (0,0)、(1,1) 的中点也是 M。\n"
+"2) 感知机得分 f = w₁x₁ + w₂x₂ + b 是仿射函数，因此 f(M) = [f(A)+f(B)]/2。\n"
+"3) 若两个正类都被判为 1，则两端得分 ≥ 0，中点得分也 ≥ 0；\n"
+"4) 若两个负类都被判为 0，则两端得分 < 0，中点得分也 < 0；\n"
+"5) 同一个 M 得分不可能既 ≥0 又 <0，矛盾。所以不存在这样的 w₁、w₂、b。\n"
+"务必强调：这不只是“这条线画得不好”，而是“任何一条直线都不行”。这就是线性不可分。\n"
+"时间提醒：此处不要展开“高维空间可分”，只需要学生掌握结论与证明思路。")
+
+# ---------------------------------------------------------------- 第 6 页
+s = add_blank(prs); bg(s)
+header(s, "构造 · 两个隐藏单元就够了", "先求“至少一个为 1”，再减去“两个都为 1”", 6)
+
+# 网络图
+def unit(slide, cx, cy, r, label, sub, fill):
+    sh = dot(slide, cx, cy, r, fill, C_INK, 1.4)
+    text(slide, cx-r-Inches(0.05), cy-r-Inches(0.02), 2*r+Inches(0.1), Inches(0.28),
+         [[(label, 11, C_INK, True)]], align=PP_ALIGN.CENTER)
+    if sub:
+        text(slide, cx-r-Inches(0.35), cy+r+Inches(0.04), 2*r+Inches(0.8), Inches(0.5),
+             [[(sub, 9, C_SUB, False)]], align=PP_ALIGN.CENTER)
+
+# 位置
+xin_x = Inches(1.55); hin_x = Inches(5.15); out_x = Inches(8.55)
+y1 = Inches(2.55); y2 = Inches(4.55); ymid = Inches(3.55)
+
+# 输入节点
+unit(s, xin_x, y1, Inches(0.24), "x₁", "输入 0/1", RGBColor(0xDD,0xE8,0xFB))
+unit(s, xin_x, y2, Inches(0.24), "x₂", "输入 0/1", RGBColor(0xDD,0xE8,0xFB))
+
+# 隐藏节点
+unit(s, hin_x, y1, Inches(0.30), "h₁", "s≥1 → 1", RGBColor(0xFF,0xF0,0xC2))
+unit(s, hin_x, y2, Inches(0.30), "h₂", "s≥2 → 1", RGBColor(0xE6,0xF7,0xEF))
+
+# 输出节点
+unit(s, out_x, ymid, Inches(0.30), "y", "输出 XOR", RGBColor(0xFB,0xE1,0xE4))
+
+# 连接线
+def conn(x1,y1_,x2,y2_, color=C_SUB, w=1.4, label=None, lx=0, ly=0):
+    line(s, x1, y1_, x2, y2_, color, w)
+    if label:
+        mx = (x1+x2)//2; my=(y1_+y2_)//2
+        text(s, mx+Inches(lx), my+Inches(ly), Inches(0.9), Inches(0.24),
+             [[(label, 9, C_SUB, False)]], align=PP_ALIGN.CENTER)
+
+for yy_ in [y1, y2]:
+    for hy in [y1, y2]:
+        conn(xin_x+Inches(0.24), yy_, hin_x-Inches(0.30), hy, RGBColor(0x9A,0xAC,0xC8), 1.2)
+
+conn(hin_x+Inches(0.30), y1, out_x-Inches(0.30), ymid-Inches(0.05), RGBColor(0x9A,0xAC,0xC8), 1.4, "+1", -Inches(0.02), -Inches(0.16))
+conn(hin_x+Inches(0.30), y2, out_x-Inches(0.30), ymid+Inches(0.05), RGBColor(0x9A,0xAC,0xC8), 1.4, "−1", -Inches(0.02), Inches(0.02))
+
+# 左侧公式卡
+card = rect(s, Inches(0.6), Inches(1.72), Inches(3.55), Inches(2.35), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, Inches(0.82), Inches(1.86), Inches(3.15), Inches(2.1),
+     [[("共享总分 s", 11, C_ACC, True)],
+      [("s = x₁ + x₂", 19, C_INK, True)],
+      [("s 的可能值：0、1、2", 12, C_SUB, False)],
+      [("两个隐藏单元都只看 s：", 11, C_SUB, False)],
+      [("h₁ = 1 当 s ≥ 1", 13, C_ACC2, False)],
+      [("h₂ = 1 当 s ≥ 2", 13, C_ACC3, False)]], line_spacing=1.02)
+
+# 右侧公式卡
+card = rect(s, Inches(9.3), Inches(1.72), Inches(3.45), Inches(2.35), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, Inches(9.5), Inches(1.86), Inches(3.1), Inches(2.1),
+     [[("输出单元", 11, C_ACC, True)],
+      [("y = 1 当 h₁ − h₂ ≥ 1", 13, C_INK, True)],
+      [("即 h₁=1 且 h₂=0", 13, C_INK, False)],
+      [("y = 0 否则", 13, C_SUB, False)],
+      [("权重：(+1, −1)，阈值 1", 11, C_SUB, False)]], line_spacing=1.02)
+
+# 底部要点
+text(s, Inches(0.6), Inches(6.62), Inches(12.13), Inches(0.4),
+     [[("要点：单层做不到，但加一层“阈值组合”就能做到——每个单元仍是简单阈值，组合起来表达力就变了。", 11, C_SUB, False)]])
+
+footer(s, "第 6 页 · 两层构造")
+notes(s, "【6:40–8:20｜两层构造】\n"
+"先给出构造，不急着训练：\n"
+"· 输入 x₁、x₂；先算共享总分 s = x₁ + x₂，取值 0、1、2。\n"
+"· 隐藏单元 h₁ 在 s≥1 时为 1，否则 0 —— 它学到的是“至少一个为 1”（OR）。\n"
+"· 隐藏单元 h₂ 在 s≥2 时为 1，否则 0 —— 它检测“两个都为 1”（AND）。\n"
+"· 输出 y 在 h₁−h₂≥1 时为 1，否则 0 —— 等价于 h₁=1 且 h₂=0，即“至少一个、但不是两个都”。\n"
+"用四个输入当场验证：\n"
+"(0,0): s=0 → (h₁,h₂)=(0,0) → 0−0=0 <1 → y=0\n"
+"(0,1): s=1 → (1,0) → 1−0=1 ≥1 → y=1\n"
+"(1,0): s=1 → (1,0) → y=1\n"
+"(1,1): s=2 → (1,1) → 1−1=0 <1 → y=0\n"
+"教学说明：每个单元本身仍是“加权和+阈值”的简单单元，没有用魔法；表达力的提升来自“隐藏层的非线性组合”。功能块可以整体移动，不依赖画图位置。")
+
+# ---------------------------------------------------------------- 第 7 页
+s = add_blank(prs); bg(s)
+header(s, "特征变换 · 换个平面看", "映射到 (h₁,h₂)：两个正例重合，分界线是 h₁−h₂=1", 7)
+
+# 左：原平面
+lx = Inches(0.6)
+text(s, lx, Inches(1.62), Inches(2.8), Inches(0.3), [[("原平面 (x₁, x₂)", 12, C_ACC, True)]])
+P1 = Plane(lx+Inches(0.05), Inches(1.95), Inches(3.15), Inches(3.4), -0.4, 1.45, -0.4, 1.45)
+axes(s, P1, "x₁", "x₂", grid=True)
+# 连线展示映射路径
+for (x1,x2,cls) in [(0,0,0),(0,1,1),(1,0,1),(1,1,0)]:
+    sample_mark(s, P1, x1, x2, cls, radius=Inches(0.10))
+
+# 中：箭头
+arr_x = Inches(4.15)
+text(s, arr_x, Inches(3.55), Inches(1.25), Inches(0.3), [[("h₁,h₂", 11, C_ACC, True)]], align=PP_ALIGN.CENTER)
+line(s, arr_x+Inches(0.08), Inches(4.05), arr_x+Inches(1.08), Inches(4.05), C_ACC, 2.0, arrow=True)
+text(s, arr_x, Inches(4.15), Inches(1.25), Inches(0.5), [[("非线性映射", 9, C_SUB, False)]], align=PP_ALIGN.CENTER)
+
+# 右：特征平面
+rx = Inches(5.6)
+text(s, rx, Inches(1.62), Inches(3.0), Inches(0.3), [[("特征平面 (h₁, h₂)", 12, C_ACC, True)]])
+P2 = Plane(rx+Inches(0.05), Inches(1.95), Inches(3.15), Inches(3.4), -0.4, 1.45, -0.4, 1.45)
+axes(s, P2, "h₁", "h₂", grid=True)
+# 三点位置（0,0）,（1,0）,（1,1）；正例 (0,1) 与 (1,0) 都映射到 (1,0) 重合
+# 分界 h1 - h2 = 1  -> h1 = h2 + 1，即过 (1,0) 和 (2,1) 的直线
+a1 = P2.pt(0.95, -0.05); b1 = P2.pt(1.45, 0.45)
+line(s, a1[0], a1[1], b1[0], b1[1], C_ACC3, 2.4)
+text(s, P2.pt(1.08, 0.28)[0]+Inches(0.12), P2.pt(1.08, 0.28)[1], Inches(1.5), Inches(0.3),
+     [[("h₁ − h₂ = 1", 10, C_ACC3, True)]])
+# 三点
+sample_mark(s, P2, 0, 0, 0, radius=Inches(0.10), label="(0,0)→00", label_dx=Inches(0.14), label_dy=Inches(0.02))
+sample_mark(s, P2, 1, 0, 1, radius=Inches(0.12), label="(0,1)(1,0)→10", label_dx=Inches(0.16), label_dy=Inches(0.00))
+sample_mark(s, P2, 1, 1, 0, radius=Inches(0.10), label="(1,1)→11", label_dx=Inches(0.14), label_dy=Inches(0.02))
+
+# 右说明卡
+card = rect(s, Inches(9.25), Inches(1.95), Inches(3.5), Inches(3.55), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, Inches(9.45), Inches(2.08), Inches(3.15), Inches(3.35),
+     [[("映射表”, 11, C_ACC, True)] if False else [("映射结果", 11, C_ACC, True)],
+      [("(0,0) → (h₁,h₂)=(0,0)", 12, C_INK, False)],
+      [("(0,1) → (1,0)", 12, C_ACC2, False)],
+      [("(1,0) → (1,0)", 12, C_ACC2, False)],
+      [("(1,1) → (1,1)", 12, C_INK, False)],
+      [("两个正例在新平面中“撞”到同一个点，", 11, C_SUB, False)],
+      [("于是可以用一条直线把它们与负例分开。", 11, C_SUB, False)]], line_spacing=1.12)
+
+text(s, Inches(0.6), Inches(5.65), Inches(8.3), Inches(0.9),
+     [[("追踪每个样本：映射后正例重合于 (1,0)；负例落在 (0,0) 与 (1,1)，被直线 h₁−h₂=1 正确分开。", 11, C_SUB, False)]], line_spacing=1.05)
+
+# 底部说明
+card = rect(s, Inches(0.6), Inches(6.28), Inches(12.13), Inches(0.62), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.10)
+text(s, Inches(0.82), Inches(6.36), Inches(11.7), Inches(0.5),
+     [[("注意：原平面的分界是曲线（两段），新平面的分界是直线——非线性隐藏层等价于把原空间“折叠”。", 11, C_INK, False)]])
+
+footer(s, "第 7 页 · 特征空间")
+notes(s, "【8:20–9:40｜特征变换】\n"
+"左图：原平面的四个点。中间箭头表示隐藏层把每个输入映射为 (h₁,h₂)。\n"
+"右图：新平面的落点。\n"
+"(0,0) → (0,0)；\n"
+"(0,1) → (1,0)；\n"
+"(1,0) → (1,0)；\n"
+"(1,1) → (1,1)。\n"
+"关键现象：两个正例 (0,1) 与 (1,0) 在新平面中重合到 (1,0)，于是一个正类点、两个负类点，可以被一条直线 h₁−h₂=1 分开。\n"
+"请学生逐一追踪每条样本的去向，说出“原平面的哪条线段被折叠成了新平面中的哪个点”。\n"
+"强调：原平面中正确的分界其实是一条“折线”（两段线段），而不是直线；隐藏层的作用相当于把原空间做了一次非线性折叠，使原本线性不可分的问题在新表示下线性可分。这是本课最重要的直觉。")
+
+# ---------------------------------------------------------------- 第 8 页
+s = add_blank(prs); bg(s)
+header(s, "对比 · 四个样本上的正确率", "恒预测 0 = 50%，单层 OR 规则 = 75%，两层 = 100%（指定规则演示）", 8)
+
+# 图表
+chart_x, chart_y, chart_w, chart_h = Inches(0.75), Inches(1.75), Inches(7.6), Inches(4.75)
+cd = CategoryChartData()
+cd.categories = ["(0,0)", "(0,1)", "(1,0)", "(1,1)"]
+cd.add_series("恒预测 0", (1, 0, 0, 1))
+cd.add_series("单层感知机（OR 规则）", (0, 1, 1, 0))
+cd.add_series("两层网络", (1, 1, 1, 1))
+gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, chart_x, chart_y, chart_w, chart_h, cd)
+chart = gf.chart
+chart.has_legend = True
+chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+chart.legend.include_in_layout = False
+chart.legend.font.size = Pt(10); chart.legend.font.name = FONT
+chart.font.name = FONT; chart.font.size = Pt(10)
+
+plot = chart.plots[0]
+plot.gap_width = 70
+plot.overlap = -8
+colors = [RGBColor(0x9A,0xAC,0xC8), RGBColor(0xF2,0x9D,0x38), RGBColor(0x25,0x63,0xEB)]
+for i, ser in enumerate(plot.series):
+    ser.format.fill.solid()
+    ser.format.fill.fore_color.rgb = colors[i]
+    ser.format.line.fill.background()
+
+chart.value_axis.minimum_scale = 0
+chart.value_axis.maximum_scale = 1.15
+chart.value_axis.major_unit = 0.25
+chart.value_axis.has_major_gridlines = True
+chart.value_axis.major_gridlines.format.line.color.rgb = RGBColor(0xE6,0xEC,0xF5)
+chart.value_axis.major_gridlines.format.line.width = Pt(0.75)
+chart.value_axis.tick_labels.font.size = Pt(9)
+chart.value_axis.tick_labels.font.name = FONT
+chart.value_axis.tick_labels.font.color.rgb = C_SUB
+chart.value_axis.has_title = True
+chart.value_axis.axis_title.text_frame.text = "是否正确（1 = 对，0 = 错）"
+chart.value_axis.axis_title.text_frame.paragraphs[0].font.size = Pt(9)
+chart.value_axis.axis_title.text_frame.paragraphs[0].font.name = FONT
+chart.value_axis.axis_title.text_frame.paragraphs[0].font.color.rgb = C_SUB
+
+chart.category_axis.tick_labels.font.size = Pt(10)
+chart.category_axis.tick_labels.font.name = FONT
+chart.category_axis.tick_labels.font.color.rgb = C_INK
+chart.category_axis.format.line.color.rgb = C_LINE
+
+# 数据标签
+plot.has_data_labels = True
+dl = plot.data_labels
+dl.font.size = Pt(10); dl.font.name = FONT; dl.font.bold = True
+dl.font.color.rgb = C_INK
+dl.position = XL_LABEL_POSITION.OUTSIDE_END
+dl.number_format = '0'
+dl.number_format_is_linked = False
+
+# 右侧说明
+rx = Inches(8.7)
+c1 = rect(s, rx, Inches(1.75), Inches(4.05), Inches(1.55), C_CARD, C_LINE, 1.0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.24), Inches(1.88), Inches(3.6), Inches(1.3),
+     [[("正确率（4 个样本）", 11, C_ACC, True)],
+      [("恒预测 0：2/4 = 50%", 13, C_INK, False)],
+      [("单层感知机（OR）：3/4 = 75%", 13, C_INK, False)],
+      [("两层网络：4/4 = 100%", 13, C_ACC2, True)]], line_spacing=1.05)
+
+c2 = rect(s, rx, Inches(3.45), Inches(4.05), Inches(1.55), C_SOFT, None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.24), Inches(3.58), Inches(3.6), Inches(1.3),
+     [[("怎么读这张图", 11, C_ACC, True)],
+      [("柱高 1 = 该样本预测正确，0 = 错误。", 11, C_INK, False)],
+      [("三个系列是“指定规则”的演示，不是训练结果。", 11, C_SUB, False)]], line_spacing=1.05)
+
+c3 = rect(s, rx, Inches(5.15), Inches(4.05), Inches(1.35), RGBColor(0xFF,0xF6,0xE6), None, 0, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
+text(s, rx+Inches(0.24), Inches(5.26), Inches(3.6), Inches(1.15),
+     [[("禁止误读", 11, C_WARN, True)],
+      [("这些数字不能外推为“训练效果”或“泛化能力”。", 10.5, C_INK, False)],
+      [("它只是对四条样本做的手工规则核对。", 10.5, C_SUB, False)]], line_spacing=1.02)
+
+footer(s, "第 8 页 · 正确率对比")
+notes(s, "【9:40–10:50｜对比与澄清】\n"
+"用柱状图比较三个“规则”在 4 个样本上的逐点正确率。柱高 1 表示该样本预测正确，0 表示错误。\n"
+"· 恒预测 0：只在 (0,0) 与 (1,1) 上正确，2/4 = 50%。\n"
+"· 单层感知机采用 OR 规则（s=x₁+x₂，s≥1 输出 1）：在 (0,0) 上错（预测 1），其余三行对，3/4 = 75%。\n"
+"·

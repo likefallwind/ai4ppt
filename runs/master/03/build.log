@@ -1,0 +1,280 @@
+attribution_guard
+project_manager init lesson --dir /personal_fast_storage/code/ai4ppt/runs/master/03 --quick-generate
+Project created: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+Canvas is determined during authoring and recorded in spec_lock.md (Default) or the first SVG (Quick).
+[OK] Project initialized: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+Next:
+1. Generate SVG files into svg_output/
+2. Run the Quick Generate final checker and exporter
+compact_svg_styles /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --inplace
+{"input": "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "inplace": true, "file_count": 5, "changed_files": 5, "styles": {"root_font_defaults": 0, "root_style_declarations_normalized": 0, "container_style_declarations_normalized": 0, "group_defaults_promoted": 11, "shadowed_attributes_removed": 0, "redundant_attributes_removed": 22, "redundant_style_declarations_removed": 0, "changed_declarations": 33}}
+compact_svg_coordinates /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --inplace
+{
+  "input": "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output",
+  "inplace": true,
+  "files_scanned": 5,
+  "files_changed": 0,
+  "bytes_before": 18321,
+  "bytes_after": 18321,
+  "bytes_saved": 0,
+  "coordinates": {
+    "native_frames": 0,
+    "bounds": 0,
+    "transforms": 0,
+    "changed_attributes": 0
+  }
+}
+stamp_native_fallbacks /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --write
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/001_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/002_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/003_page.svg: updated; SVG-first=1, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/004_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/005_page.svg: unchanged; SVG-first=0, JSON-first=0
+Native fallback baselines: mode=write, files=5, changed=1, SVG-first=1, JSON-first=0
+svg_quality_checker /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213 --quick-generate --canonical-authoring --stage early --json
+
+[SCAN] Checking 5 authored SVG page(s) for the early gate...
+
+[WARN] 001_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 002_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="def-card"> x=140.0, y=370.0..410.0, 2 lines; <g id="switch-map"> x=696.0, y=300.0..336.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 003_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] 1 ungrouped top-level Slide-local element(s) in svg_output (<text> #4); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 004_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="legend"> x=732.0, y=500.0..536.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 005_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] <text> (x=100, y=176; text='x₂') exceeds <g id="plot-line"> data-pptx-bounds on the vertical axis: content (100.0, 162.4)-(118.7, 181.6), container (80.0, 180.0)-(640.0, 620.0), overflow horizontal 0.0%, vertical 4.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+   [WARN] page SVG is missing root data-pptx-page-role
+
+================================================================================
+[SUMMARY] Check Summary
+================================================================================
+
+Total files: 5
+  [OK] Fully passed: 0 (0%)
+  [WARN] With warnings: 5 (100%)
+  [ERROR] With errors: 0 (0%)
+
+Provenance categories:
+  blocking: 0          hard findings; gate also requires exit 0
+  introduced: 10       advisory; new or changed
+  inherited: 0         informational; prototype-identical
+  source-import: 0     informational; source-conversion loss
+
+[CARRIERS] Actual-use receipt (informational; not a quota)
+  Pages: 5 | text: 104 | images: 0 | icons: 0
+  Geometry: SVG elements 65 | native presets 0 | page-frame elements 5 | marker uses 0
+  Effects: inline emphasis 0 (pages 0) | gradients 0 (pages 0) | filters 0 (pages 0) | text effects 0 (pages 0)
+  Native objects: charts 0 | tables 1 | formulas 0
+  Presets: (none)
+  Pages carrying a preset or connector: 0
+
+[TIP] Common fixes:
+  1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+  2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+  3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+  4. foreignObject: Use <text> + <tspan> for manual line breaks
+  5. Font issues: use PPT-safe exported typefaces (e.g. Arial / Consolas, with the CJK face of the deck language)
+
+[REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/svg_quality_early_report.json
+compact_svg_styles /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --inplace
+{"input": "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output", "inplace": true, "file_count": 10, "changed_files": 5, "styles": {"root_font_defaults": 0, "root_style_declarations_normalized": 0, "container_style_declarations_normalized": 0, "group_defaults_promoted": 14, "shadowed_attributes_removed": 0, "redundant_attributes_removed": 32, "redundant_style_declarations_removed": 0, "changed_declarations": 46}}
+compact_svg_coordinates /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --inplace
+{
+  "input": "/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output",
+  "inplace": true,
+  "files_scanned": 10,
+  "files_changed": 0,
+  "bytes_before": 37072,
+  "bytes_after": 37072,
+  "bytes_saved": 0,
+  "coordinates": {
+    "native_frames": 0,
+    "bounds": 0,
+    "transforms": 0,
+    "changed_attributes": 0
+  }
+}
+stamp_native_fallbacks /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output --write
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/001_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/002_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/003_page.svg: unchanged; SVG-first=1, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/004_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/005_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/006_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/007_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/008_page.svg: updated; SVG-first=1, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/009_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/svg_output/010_page.svg: unchanged; SVG-first=0, JSON-first=0
+Native fallback baselines: mode=write, files=10, changed=1, SVG-first=2, JSON-first=0
+svg_quality_checker /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213 --quick-generate --canonical-authoring --stage final --json
+
+[SCAN] Checking 10 SVG file(s)...
+
+[WARN] 001_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 002_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="def-card"> x=140.0, y=370.0..410.0, 2 lines; <g id="switch-map"> x=696.0, y=300.0..336.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 003_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] 1 ungrouped top-level Slide-local element(s) in svg_output (<text> #4); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 004_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="legend"> x=732.0, y=500.0..536.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 005_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] <text> (x=100, y=176; text='x₂') exceeds <g id="plot-line"> data-pptx-bounds on the vertical axis: content (100.0, 162.4)-(118.7, 181.6), container (80.0, 180.0)-(640.0, 620.0), overflow horizontal 0.0%, vertical 4.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 006_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="formula-card"> x=950.0, y=356.0..386.0, 2 lines; <g id="formula-card"> x=950.0, y=548.0..576.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] 1 ungrouped top-level Slide-local element(s) in svg_output (<text> #5); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 007_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 008_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="note-card"> x=950.0, y=276.0..302.0, 2 lines; <g id="note-card"> x=950.0, y=486.0..538.0, 3 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 009_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 010_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 6 paragraph-like line run(s) split across sibling <text> elements (<g id="sum-left"> x=116.0, y=304.0..334.0, 2 lines; <g id="sum-left"> x=116.0, y=382.0..412.0, 2 lines; <g id="sum-left"> x=116.0, y=460.0..490.0, 2 lines; +3 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+================================================================================
+[SUMMARY] Check Summary
+================================================================================
+
+Total files: 10
+  [OK] Fully passed: 0 (0%)
+  [WARN] With warnings: 10 (100%)
+  [ERROR] With errors: 0 (0%)
+
+Provenance categories:
+  blocking: 0          hard findings; gate also requires exit 0
+  introduced: 19       advisory; new or changed
+  inherited: 0         informational; prototype-identical
+  source-import: 0     informational; source-conversion loss
+
+[CARRIERS] Actual-use receipt (informational; not a quota)
+  Pages: 10 | text: 206 | images: 0 | icons: 0
+  Geometry: SVG elements 145 | native presets 0 | page-frame elements 10 | marker uses 0
+  Effects: inline emphasis 0 (pages 0) | gradients 0 (pages 0) | filters 0 (pages 0) | text effects 0 (pages 0)
+  Native objects: charts 1 | tables 1 | formulas 0
+  Presets: (none)
+  Pages carrying a preset or connector: 0
+
+[TIP] Common fixes:
+  1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+  2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+  3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+  4. foreignObject: Use <text> + <tspan> for manual line breaks
+  5. Font issues: use PPT-safe exported typefaces (e.g. Arial / Consolas, with the CJK face of the deck language)
+
+[REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/svg_quality_report.json
+total_md_split /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+PPT Master - Speaker Notes Splitting Tool
+==================================================
+  Project path: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+  Output directory: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/notes
+
+  Found 10 SVG file(s)
+  Found 10 notes section(s)
+
+[OK] SVG files and notes have one-to-one correspondence
+
+  Generated: 001_page.md
+  Generated: 002_page.md
+  Generated: 003_page.md
+  Generated: 004_page.md
+  Generated: 005_page.md
+  Generated: 006_page.md
+  Generated: 007_page.md
+  Generated: 008_page.md
+  Generated: 009_page.md
+  Generated: 010_page.md
+
+[Done] Successfully generated 10/10 file(s)
+
+[Done] Notes splitting complete
+svg_to_pptx /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213 --quick-generate --with-notes --native-charts-and-tables -o /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+  Quick PPTX structure: flat (inferred from 10 SVG page(s))
+PPT Master - SVG to native DrawingML PPTX Tool
+==================================================
+  Project path: /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213
+  SVG directory: svg_output
+  Output file: /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+
+  Detected canvas format: PPT 16:9
+  Slide dimensions: 1280 x 720 px
+  SVG file count: 10
+  Mode: Native DrawingML shapes (directly editable)
+  Native table/chart objects: Chart/Table replacement enabled
+  PPTX structure: flat
+  Image optimization: Enabled (preferred cap 2560 px, unchanged bytes preserved, JPEG q85 when re-encoded)
+  Transition effect: Fade
+  Speaker notes: 10 page(s)
+
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 1/10] 001_page.svg (Native) +notes
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 2/10] 002_page.svg (Native) +notes
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 3/10] 003_page.svg (Native) +notes
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 4/10] 004_page.svg (Native) +notes
+  Converted 5 elements, skipped 0, promoted 1 background
+  [Slide 5/10] 005_page.svg (Native) +notes
+  Converted 5 elements, skipped 0, promoted 1 background
+  [Slide 6/10] 006_page.svg (Native) +notes
+  Converted 5 elements, skipped 0, promoted 1 background
+  [Slide 7/10] 007_page.svg (Native) +notes
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 8/10] 008_page.svg (Native) +notes
+  Converted 4 elements, skipped 0, promoted 1 background
+  [Slide 9/10] 009_page.svg (Native) +notes
+  Converted 5 elements, skipped 0, promoted 1 background
+  [Slide 10/10] 010_page.svg (Native) +notes
+  Flat structure: project-owned Master + Blank Layout (10 stock layout(s), 2 stock content shape(s) removed, 6 system footer hook(s) retained)
+  Flat theme: 2 theme part(s), stock text defaults retained (no theme contract)
+
+[Done] Saved: /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+  Slides: 10; unselected Layout prototype carriers: 0
+  [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=10 warning_categories=1
+  [POSTFLIGHT][WARNING] quality_introduced_warnings=19
+  [PPTX] /personal_fast_storage/code/ai4ppt/runs/master/03/deck.pptx
+  [REPORT] /personal_fast_storage/code/ai4ppt/runs/master/03/lesson_20261213/validation/deck.report.json

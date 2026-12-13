@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同页对照 · AI4PPT</title>
+<style>
+*{box-sizing:border-box}body{max-width:1600px;margin:auto;padding:24px;background:#f3f5f8;color:#14243d;font:14px/1.55 system-ui,sans-serif}
+header,nav,section,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(19px,2vw,28px);margin:0 0 4px}small{font-size:13px;color:#5c687b}
+nav{position:sticky;top:0;z-index:1;padding:12px 0;background:#f3f5f8}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #d4dbe3;padding:6px 12px;border-radius:7px;cursor:pointer}
+button:hover,button[aria-current=true]{background:#134b51;color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+main.single{grid-template-columns:1fr;max-width:1120px;margin:auto}article{background:white;border-radius:12px;border:1px solid #dce1e8;overflow:hidden;min-width:0}
+img{width:100%;display:block;cursor:zoom-in}section,footer,details{padding:10px 14px}section{justify-content:space-between}
+a{color:#006966;text-underline-offset:3px}summary{cursor:pointer}p{margin:0;white-space:pre-wrap}aside{padding:8px 14px;color:#933414;background:#fff3e9}
+details{border-top:1px solid #edf0f3}dialog{padding:0;border:0;width:min(95vw,1500px);background:none}dialog::backdrop{background:#051322df}dialog img{cursor:zoom-out}
+@media(max-width:850px){main{grid-template-columns:1fr}body{padding:10px}nav{gap:4px}button{padding:6px 9px}}
+</style>
+<header><div><h1></h1><small id="sub"></small></div><select aria-label="查看方案"><option value="-1">全部方案</option></select></header>
+<nav></nav><main></main><dialog><img alt="放大预览"></dialog>
+<script>
+const data=/*DATA*/, $=s=>document.querySelector(s), cases=data.cases
+let page=1, blind=false
+const el=(parent,tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n}
+$('h1').textContent=data.title;$('#sub').textContent=data.subtitle
+cases.forEach((c,i)=>el($('select'),'option',c.name).value=i)
+const total=Math.max(...cases.map(c=>c.pages.length))
+function show(n){
+ page=Math.max(1,Math.min(total,n));$('main').replaceChildren();$('nav').replaceChildren()
+ const focus=+$('select').value
+ $('main').classList.toggle('single',focus>=0)
+ for(let i=1;i<=total;i++){
+   const btn=el($('nav'),'button',i);btn.onclick=()=>show(i);btn.setAttribute('aria-current',i===page)
+ }
+ el($('nav'),'button',blind?'显示方案与评语':'隐藏方案与评语').onclick=()=>{blind=!blind;$('select').hidden=blind;$('select').value=-1;show(page)}
+ el($('nav'),'small','← → 翻页 · 点击图片放大')
+ cases.forEach((c,i)=>{
+   if(focus>=0&&focus!==i)return
+   const card=el($('main'),'article'), head=el(card,'section'), p=c.pages[page-1]
+   el(head,'strong',blind?String.fromCharCode(65+i):c.name)
+   if(!blind)el(head,'small',c.method)
+   if(!p){el(card,'aside','缺页');return}
+   const img=el(card,'img');img.src=c.path+'/'+String(page).padStart(2,'0')+'.jpg';img.alt='第 '+page+' 页'
+   img.onclick=()=>{$('dialog img').src=img.src;$('dialog').showModal()}
+   if(!blind&&c.issues?.[page])el(card,'aside',c.issues[page])
+   const notes=el(card,'details');el(notes,'summary','教师备注');el(notes,'p',p.notes||'未提供')
+   if(!blind){
+     const foot=el(card,'footer')
+     for(const [label,file] of [['PPTX','deck.pptx'],['PDF','deck.pdf'],['源码',c.source]]) el(foot,'a',label).href=c.path+'/'+file
+     el(foot,'small','本页组合 '+p.grpSp+' · 表格 '+p.tbl+' · 图表 '+p.chart+' · 图片 '+p.pic)
+   }
+ })
+}
+$('select').onchange=()=>show(page);$('dialog').onclick=()=>$('dialog').close()
+onkeydown=e=>{if(e.target.tagName==='SELECT'||$('dialog').open)return;if(e.key==='ArrowRight')show(page+1);if(e.key==='ArrowLeft')show(page-1)}
+show(1)
+</script></html>

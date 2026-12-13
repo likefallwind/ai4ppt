@@ -1,0 +1,1 @@
+[{"old":"pptxgen.ShapeType.rect","new":"pres.ShapeType.rect"},{"old":"pptxgen.ShapeType.roundRect","new":"pres.ShapeType.roundRect"},{"old":"pres.ChartType.bar","new":"pptxgen.ChartType.bar"}]

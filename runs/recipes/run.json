@@ -1,0 +1,21 @@
+{
+  "route": "recipes",
+  "config": {
+    "upstream": "slide-recipes",
+    "references": [
+      "skills/slide-recipes/SKILL.md",
+      "skills/slide-recipes/references/aesthetic-rules.md",
+      "skills/slide-recipes/lib/cjk-text.js",
+      "cases/perceptron/build_perceptron.mjs"
+    ],
+    "instruction": "使用 Slide Recipes 的工作流及上面感知机案例的可复用函数作为起点，针对本次材料重写内容与设计，使用 PptxGenJS，ES modules。实际导入 ./lib/cjk-text.js 中的 fitsBox 或 recommendFontSize 来处理中文文本。不得沿用案例中的其他页数、事实或输出名。直接生成，外层负责渲染与 QA。",
+    "format": "mjs",
+    "commit": "79ebbfbbd3b468b23cc5aff5b52a3005ad4d140c",
+    "runtime_files": {
+      "lib/cjk-text.js": "skills/slide-recipes/lib/cjk-text.js",
+      "lib/package.json": "skills/slide-recipes/package.json"
+    }
+  },
+  "pages": 10,
+  "lesson_sha256": "9c82be3489958e2767d031179323b080234860a8db3d50622c536bb793983a3d"
+}

@@ -1,0 +1,111 @@
+attribution_guard
+project_manager init lesson --dir /personal_fast_storage/code/ai4ppt/runs/master/01 --quick-generate
+Project created: /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213
+Canvas is determined during authoring and recorded in spec_lock.md (Default) or the first SVG (Quick).
+[OK] Project initialized: /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213
+Next:
+1. Generate SVG files into svg_output/
+2. Run the Quick Generate final checker and exporter
+compact_svg_styles /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output --inplace
+{"input": "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output", "inplace": true, "file_count": 5, "changed_files": 5, "styles": {"root_font_defaults": 0, "root_style_declarations_normalized": 0, "container_style_declarations_normalized": 0, "group_defaults_promoted": 11, "shadowed_attributes_removed": 0, "redundant_attributes_removed": 22, "redundant_style_declarations_removed": 0, "changed_declarations": 33}}
+compact_svg_coordinates /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output --inplace
+{
+  "input": "/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output",
+  "inplace": true,
+  "files_scanned": 5,
+  "files_changed": 0,
+  "bytes_before": 18186,
+  "bytes_after": 18186,
+  "bytes_saved": 0,
+  "coordinates": {
+    "native_frames": 0,
+    "bounds": 0,
+    "transforms": 0,
+    "changed_attributes": 0
+  }
+}
+stamp_native_fallbacks /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output --write
+/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output/001_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output/002_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output/003_page.svg: updated; SVG-first=1, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output/004_page.svg: unchanged; SVG-first=0, JSON-first=0
+/personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/svg_output/005_page.svg: unchanged; SVG-first=0, JSON-first=0
+Native fallback baselines: mode=write, files=5, changed=1, SVG-first=1, JSON-first=0
+svg_quality_checker /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213 --quick-generate --canonical-authoring --stage early --json
+
+[SCAN] Checking 5 authored SVG page(s) for the early gate...
+
+[WARN] 001_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="question-block"> x=688.0, y=330.0..406.0, 3 lines; <g id="question-block"> x=688.0, y=536.0..572.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 002_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="def-card"> x=140.0, y=370.0..410.0, 2 lines; <g id="switch-map"> x=696.0, y=300.0..336.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[WARN] 003_page.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] <text> (x=1030, y=240; text='灯 / 语义') exceeds <g id="xor-table"> data-pptx-bounds on the horizontal axis: content (976.5, 219.6)-(1083.5, 248.4), container (200.0, 200.0)-(1080.0, 600.0), overflow horizontal 0.4%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈26.8 px per mixed char at 24px incl. headroom; ≈32 chars fit in 880 px
+   [WARN] <text> (x=1030, y=306; text='都关 → 灭') exceeds <g id="xor-table"> data-pptx-bounds on the horizontal axis: content (977.2, 285.6)-(1082.8, 314.4), container (200.0, 200.0)-(1080.0, 600.0), overflow horizontal 0.3%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈26.4 px per mixed char at 24px incl. headroom; ≈33 chars fit in 880 px
+   [WARN] <text> (x=1030, y=373; text='只开 A → 亮') exceeds <g id="xor-table"> data-pptx-bounds on the horizontal axis: content (965.0, 352.6)-(1095.0, 381.4), container (200.0, 200.0)-(1080.0, 600.0), overflow horizontal 1.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈26.0 px per mixed char at 24px incl. headroom; ≈33 chars fit in 880 px
+   [WARN] <text> (x=1030, y=440; text='只开 B → 亮') exceeds <g id="xor-table"> data-pptx-bounds on the horizontal axis: content (965.0, 419.6)-(1095.0, 448.4), container (200.0, 200.0)-(1080.0, 600.0), overflow horizontal 1.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈26.0 px per mixed char at 24px incl. headroom; ≈33 chars fit in 880 px
+   [WARN] <text> (x=1030, y=507; text='都开 → 灭') exceeds <g id="xor-table"> data-pptx-bounds on the horizontal axis: content (977.2, 486.6)-(1082.8, 515.4), container (200.0, 200.0)-(1080.0, 600.0), overflow horizontal 0.3%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈26.4 px per mixed char at 24px incl. headroom; ≈33 chars fit in 880 px
+   [WARN] 1 ungrouped top-level Slide-local element(s) in svg_output (<text> #4); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+   [WARN] data-pptx-replace-with marker xor-table: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '000', '011', '101', '110' (blocks --native-charts-and-tables export)
+   [WARN] data-pptx-replace-with marker xor-table: Native PPTX table whole row 3 fill #EEF3FB is not projected to cell fill (blocks --native-charts-and-tables export)
+   [WARN] data-pptx-replace-with marker xor-table: Native PPTX table whole row 5 fill #EEF3FB is not projected to cell fill (blocks --native-charts-and-tables export)
+   [WARN] data-pptx-replace-with marker xor-table: Native PPTX table first-column text style not projected from fallback: color #16233C (blocks --native-charts-and-tables export)
+   [WARN] data-pptx-replace-with marker xor-table: Native PPTX table body text color #16233C is not projected to cell color, defaults.run.color, or style.body_text (blocks --native-charts-and-tables export)
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[ERROR] 004_page.svg - Failed
+   viewBox: 0 0 1280 720
+   [ERROR] <g id="plot"> data-pptx-bounds overlaps <g id="legend"> data-pptx-bounds by 60.0px x 400.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+   [WARN] <text> (x=140, y=184; text='x₂') exceeds <g id="plot"> data-pptx-bounds on the vertical axis: content (140.0, 168.7)-(161.0, 190.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 0.0%, vertical 2.4% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+   [WARN] <text> (x=112, y=600; text='0') exceeds <g id="plot"> data-pptx-bounds on the horizontal axis: content (101.5, 584.7)-(112.0, 606.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 2.9%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈10.5 px per Latin char at 18px incl. headroom; ≈60 chars fit in 640 px
+   [WARN] <text> (x=112, y=212; text='1') exceeds <g id="plot"> data-pptx-bounds on the horizontal axis: content (101.5, 196.7)-(112.0, 218.3), container (120.0, 180.0)-(760.0, 660.0), overflow horizontal 2.9%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈10.5 px per Latin char at 18px incl. headroom; ≈60 chars fit in 640 px
+   [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="legend"> x=732.0, y=500.0..536.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+   [WARN] page SVG is missing root data-pptx-page-role
+
+[ERROR] 005_page.svg - Failed
+   viewBox: 0 0 1280 720
+   [ERROR] <g id="proof-card"> data-pptx-bounds overlaps <g id="footer"> data-pptx-bounds by 540.0px x 10.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+   [WARN] <text> (x=100, y=176; text='x₂') exceeds <g id="plot-line"> data-pptx-bounds on the vertical axis: content (100.0, 162.4)-(118.7, 181.6), container (80.0, 180.0)-(640.0, 620.0), overflow horizontal 0.0%, vertical 4.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+   [WARN] page SVG is missing root data-pptx-page-role
+
+================================================================================
+[SUMMARY] Check Summary
+================================================================================
+
+Total files: 5
+  [OK] Fully passed: 0 (0%)
+  [WARN] With warnings: 3 (60%)
+  [ERROR] With errors: 2 (40%)
+
+Provenance categories:
+  blocking: 2          hard findings; gate also requires exit 0
+  introduced: 23       advisory; new or changed
+  inherited: 0         informational; prototype-identical
+  source-import: 0     informational; source-conversion loss
+
+[CARRIERS] Actual-use receipt (informational; not a quota)
+  Pages: 5 | text: 108 | images: 0 | icons: 0
+  Geometry: SVG elements 67 | native presets 0 | page-frame elements 5 | marker uses 0
+  Effects: inline emphasis 0 (pages 0) | gradients 0 (pages 0) | filters 0 (pages 0) | text effects 0 (pages 0)
+  Native objects: charts 0 | tables 1 | formulas 0
+  Presets: (none)
+  Pages carrying a preset or connector: 0
+
+Issue categories:
+  Other: 2
+
+[TIP] Common fixes:
+  1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+  2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+  3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+  4. foreignObject: Use <text> + <tspan> for manual line breaks
+  5. Font issues: use PPT-safe exported typefaces (e.g. Arial / Consolas, with the CJK face of the deck language)
+
+[REPORT] JSON quality report exported: /personal_fast_storage/code/ai4ppt/runs/master/01/lesson_20261213/validation/svg_quality_early_report.json

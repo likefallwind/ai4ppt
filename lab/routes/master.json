@@ -1,0 +1,6 @@
+{
+  "upstream":"ppt-master",
+  "references":["skills/ppt-master/workflows/profiles/quick-generate.md","skills/ppt-master/references/shared-standards-core.md","skills/ppt-master/references/executor-base.md","skills/ppt-master/references/native-data-interface.md"],
+  "instruction":"本实验明确指定 Quick Generate，直接手写 SVG。外层负责项目管理、校验、盖章、拆备注和原生导出。每页输出独立完整的 1280×720 SVG，紧跟 <notes>这一页纯文本教师备注</notes>。只输出连续的 <svg ...>...</svg><notes>...</notes> 对，不要代码围栏、文件名、推理、命令或其他内容。PPT Master canonical authoring，全部文字用 Noto Sans CJK SC，禁用外部引用、图像、脚本、CSS、自定义字体、emoji。使用简洁构图，保持坐标为整数，控制每页代码长度。原生表格和数据图表必须按 native-data-interface 写有效 metadata 和完全对应的可见 SVG fallback，表格和图表才使用 data-pptx-replace-with。百分比图可用 0 到 100 标度，以百分数为单位。不要使用未给出的资源。按每页任务依次生成。",
+  "format":"svg"
+}

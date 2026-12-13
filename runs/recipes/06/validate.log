@@ -1,0 +1,2 @@
+Note: 19 folder entries in the ZIP. Such files have failed to open or co-edit through a cloud service. Remove them: zip -dq /personal_fast_storage/code/ai4ppt/runs/recipes/06/deck.pptx '*/'
+All validations PASSED!

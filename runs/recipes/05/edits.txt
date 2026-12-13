@@ -1,0 +1,10 @@
+[
+  {
+    "old": "const SHP = pres.ShapeType;\n",
+    "new": ""
+  },
+  {
+    "old": "const pres = new pptxgen();",
+    "new": "const pres = new pptxgen();\nconst SHP = pres.ShapeType;"
+  }
+]
